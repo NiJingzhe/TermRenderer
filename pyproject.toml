@@ -1,0 +1,52 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "termrenderer"
+version = "0.0.1"
+description = "Realtime terminal 3D STL renderer for kitty/ghostty and Textual"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Jingzhe Ni's OpenCode" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["terminal", "textual", "stl", "3d", "kitty", "ghostty"]
+dependencies = [
+  "textual>=8.2.0,<9.0.0; python_version < '4.0'"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Multimedia :: Graphics :: 3D Rendering",
+  "Topic :: Terminals"
+]
+
+[project.urls]
+Homepage = "https://github.com/NiJingzhe/TermRenderer"
+Repository = "https://github.com/NiJingzhe/TermRenderer"
+Issues = "https://github.com/NiJingzhe/TermRenderer/issues"
+
+[project.scripts]
+termrender-preview = "termrender.examples.textual_preview:main"
+
+[tool.poetry]
+packages = [{ include = "termrender", from = "python" }]
+
+[tool.poetry.group.dev.dependencies]
+maturin = ">=1.7,<2.0"
+imageio-ffmpeg = "^0.6.0"
+
+[tool.maturin]
+bindings = "pyo3"
+features = ["python-module"]
+module-name = "termrender._termrender"
+python-source = "python"
